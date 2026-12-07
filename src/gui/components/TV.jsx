@@ -302,4 +302,8 @@ export default class TV extends PureComponent {
 		this.ref.focus();
 		this._searchRef?.focus();
 	};
+
+	unpin = () => {
+		this.props.onUnpin?.();
+	};
 }

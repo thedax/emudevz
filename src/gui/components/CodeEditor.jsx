@@ -259,6 +259,10 @@ export default class CodeEditor extends PureComponent {
 		this.ref?.view?.focus();
 	};
 
+	unpin = () => {
+		this.props.onUnpin?.();
+	};
+
 	_onKeyDown = (e) => {
 		if (checkKeyBinding(e, "runCode")) {
 			if (!this._isActionEnabled()) return;

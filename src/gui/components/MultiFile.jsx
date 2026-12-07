@@ -253,6 +253,7 @@ class MultiFile extends PureComponent {
 				canToggleMd={canToggleMd}
 				onToggleMd={onToggleMd}
 				onPin={() => {
+					this._layout.instances.Pin?.unpin?.();
 					this.props.closeFile(filePath);
 					this._openPinnedFile(filePath, Component, customArgs);
 				}}
@@ -287,15 +288,19 @@ class MultiFile extends PureComponent {
 						<FaArrowAltCircleRight />
 					</button>
 				</Tooltip>
-				<Component ref={ref} {...props} />
+				<Component
+					ref={ref}
+					{...props}
+					onUnpin={() => this._unpinFile(filePath, false)}
+				/>
 			</>
 		);
 	}
 
-	_unpinFile(filePath) {
+	_unpinFile(filePath, focusEditor = true) {
 		bus.emit("unpin", { changeFocus: false });
 		this.props.openFile(filePath);
-		setTimeout(() => this._level.focusMultiFileEditor());
+		if (focusEditor) setTimeout(() => this._level.focusMultiFileEditor());
 	}
 
 	_renderTabbedFile(filePath, Component, customArgs) {
